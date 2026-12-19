@@ -89,7 +89,7 @@ npm run report:allure:generate
 npm run report:allure:open
 ```
 
-> **Note**: Generating Allure reports locally requires the Allure CLI (`allure`) or Java installed. In GitHub Actions, the combined Allure report is generated automatically via `simple-elf/allure-report-action`.
+> **Note**: Generating Allure reports locally requires the Allure CLI (`allure`) or Java installed. In GitHub Actions, the combined Allure report is generated automatically using `allure-commandline` with Java 17.
 
 ## Cloud Playwright Grid Setup
 
