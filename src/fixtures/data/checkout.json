@@ -1,0 +1,47 @@
+[
+  {
+    "id": "CHK-NEG-01",
+    "type": "negative",
+    "title": "rejects checkout with single-character full name",
+    "fullName": "A",
+    "email": "qa.user@crossgrid.io",
+    "postalCode": "560001",
+    "expectedError": "Full name must be between 2 and 60 characters."
+  },
+  {
+    "id": "CHK-NEG-02",
+    "type": "negative",
+    "title": "rejects checkout with invalid contact email",
+    "fullName": "Jane Doe",
+    "email": "not-an-email",
+    "postalCode": "560001",
+    "expectedError": "Please enter a valid contact email."
+  },
+  {
+    "id": "CHK-BND-01",
+    "type": "boundary",
+    "title": "rejects postal code shorter than 4 characters",
+    "fullName": "Jane Doe",
+    "email": "qa.user@crossgrid.io",
+    "postalCode": "123",
+    "expectedError": "Postal code must be 4 to 10 alphanumeric characters."
+  },
+  {
+    "id": "CHK-BND-02",
+    "type": "boundary",
+    "title": "rejects postal code longer than 10 characters",
+    "fullName": "Jane Doe",
+    "email": "qa.user@crossgrid.io",
+    "postalCode": "12345678901",
+    "expectedError": "Postal code must be 4 to 10 alphanumeric characters."
+  },
+  {
+    "id": "CHK-POS-01",
+    "type": "positive",
+    "title": "completes checkout with valid customer details",
+    "fullName": "Jane Doe",
+    "email": "qa.user@crossgrid.io",
+    "postalCode": "560001",
+    "expectedSuccess": true
+  }
+]

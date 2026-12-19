@@ -1,0 +1,40 @@
+{
+  "name": "crossgrid-e2e",
+  "version": "1.0.0",
+  "description": "Cross-browser Playwright + TypeScript E2E automation suite with POM, data-driven JSON fixtures, cloud Playwright Grid capabilities, and GitHub Actions CI/CD with HTML & Allure reporting.",
+  "scripts": {
+    "app:start": "node app/server.mjs",
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:serial": "playwright test tests/checkout.serial.spec.ts --workers=1",
+    "test:parallel": "playwright test --grep-invert @serial",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:cloud": "playwright test --config=playwright.cloud.config.ts",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report:html": "playwright show-report playwright-report",
+    "report:allure:generate": "allure generate allure-results --clean -o allure-report",
+    "report:allure:open": "allure open allure-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "playwright",
+    "typescript",
+    "e2e-testing",
+    "page-object-model",
+    "cross-browser",
+    "cloud-grid",
+    "allure-report",
+    "github-actions"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.15.0",
+    "allure-playwright": "^3.2.1",
+    "dotenv": "^16.5.0",
+    "typescript": "^5.8.3"
+  }
+}

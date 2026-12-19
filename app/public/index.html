@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CrossGrid Store — E2E Automation Target</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">CG</span>
+        <span>CrossGrid Store</span>
+      </div>
+      <nav aria-label="Primary navigation" class="nav-actions hidden" id="main-nav">
+        <button type="button" class="nav-link" id="nav-catalog">Catalog</button>
+        <button type="button" class="nav-link" id="nav-cart">
+          Cart <span class="badge" id="cart-count" data-testid="cart-count">0</span>
+        </button>
+        <span class="user-pill" id="user-greeting" data-testid="user-greeting"></span>
+        <button type="button" class="btn btn-secondary" id="logout-btn">Sign out</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- Login View -->
+      <section id="login-view" class="card auth-card" aria-labelledby="login-heading">
+        <h1 id="login-heading">Sign in to CrossGrid Store</h1>
+        <p class="muted">Demo accounts: <code>qa.user@crossgrid.io</code> / <code>Password@123</code></p>
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="username" placeholder="qa.user@crossgrid.io" />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" />
+          </div>
+          <div id="login-error" class="alert alert-error hidden" role="alert" data-testid="login-error"></div>
+          <button type="submit" class="btn btn-primary btn-block" id="login-submit">Sign in</button>
+        </form>
+      </section>
+
+      <!-- Catalog View -->
+      <section id="catalog-view" class="hidden" aria-labelledby="catalog-heading">
+        <div class="section-header">
+          <div>
+            <h1 id="catalog-heading">Hardware Catalog</h1>
+            <p class="muted">Browse equipment for automated cross-browser test coverage.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="field inline-field">
+            <label for="search-input" class="sr-only">Search products</label>
+            <input id="search-input" type="search" placeholder="Search products..." />
+          </div>
+          <div class="field inline-field">
+            <label for="category-filter" class="sr-only">Filter by category</label>
+            <select id="category-filter">
+              <option value="All">All Categories</option>
+              <option value="Peripherals">Peripherals</option>
+              <option value="Displays">Displays</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Audio">Audio</option>
+              <option value="Storage">Storage</option>
+            </select>
+          </div>
+          <div class="field inline-field">
+            <label for="sort-select" class="sr-only">Sort products</label>
+            <select id="sort-select">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-secondary" id="clear-filters-btn">Clear</button>
+        </div>
+
+        <div id="catalog-error" class="alert alert-error hidden" role="alert" data-testid="catalog-error"></div>
+        <div id="catalog-meta" class="muted meta-line" data-testid="catalog-count"></div>
+        <div id="product-grid" class="product-grid" data-testid="product-grid"></div>
+      </section>
+
+      <!-- Cart View -->
+      <section id="cart-view" class="hidden" aria-labelledby="cart-heading">
+        <div class="section-header">
+          <h1 id="cart-heading">Your Cart</h1>
+          <button type="button" class="btn btn-secondary" id="continue-shopping-btn">Continue shopping</button>
+        </div>
+        <div id="cart-empty" class="card empty-state hidden" data-testid="cart-empty">
+          <p>Your cart is empty.</p>
+          <button type="button" class="btn btn-primary" id="empty-back-btn">Browse catalog</button>
+        </div>
+        <div id="cart-content" class="hidden">
+          <div id="cart-items" class="cart-list" data-testid="cart-items"></div>
+          <div class="card cart-summary">
+            <div class="summary-row">
+              <span>Total</span>
+              <strong id="cart-total" data-testid="cart-total">$0.00</strong>
+            </div>
+            <button type="button" class="btn btn-primary btn-block" id="proceed-checkout-btn">Proceed to checkout</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Checkout View -->
+      <section id="checkout-view" class="card hidden" aria-labelledby="checkout-heading">
+        <h1 id="checkout-heading">Checkout</h1>
+        <form id="checkout-form" novalidate>
+          <div class="field">
+            <label for="checkout-name">Full name</label>
+            <input id="checkout-name" name="fullName" type="text" placeholder="Jane Doe" />
+          </div>
+          <div class="field">
+            <label for="checkout-email">Contact email</label>
+            <input id="checkout-email" name="email" type="email" placeholder="jane.doe@crossgrid.io" />
+          </div>
+          <div class="field">
+            <label for="checkout-postal">Postal code</label>
+            <input id="checkout-postal" name="postalCode" type="text" placeholder="560001" />
+          </div>
+          <div id="checkout-error" class="alert alert-error hidden" role="alert" data-testid="checkout-error"></div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="back-to-cart-btn">Back to cart</button>
+            <button type="submit" class="btn btn-primary" id="place-order-btn">Place order</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Confirmation View -->
+      <section id="confirmation-view" class="card hidden confirmation" aria-labelledby="confirmation-heading">
+        <h1 id="confirmation-heading">Order Confirmed</h1>
+        <p>Thank you for your order. Your confirmation ID is:</p>
+        <p class="order-id" id="order-id" data-testid="order-id"></p>
+        <button type="button" class="btn btn-primary" id="back-to-catalog-btn">Back to catalog</button>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

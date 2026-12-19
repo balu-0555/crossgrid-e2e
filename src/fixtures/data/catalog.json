@@ -1,0 +1,44 @@
+[
+  {
+    "id": "CAT-POS-01",
+    "type": "positive",
+    "title": "searches products by partial keyword",
+    "query": "keyboard",
+    "category": "All",
+    "expectedCount": 1
+  },
+  {
+    "id": "CAT-POS-02",
+    "type": "positive",
+    "title": "filters products by Audio category",
+    "query": "",
+    "category": "Audio",
+    "expectedCount": 2
+  },
+  {
+    "id": "CAT-NEG-01",
+    "type": "negative",
+    "title": "shows empty message when query matches no products",
+    "query": "nonexistent-gpu-9999",
+    "category": "All",
+    "expectedCount": 0,
+    "expectNoResults": true
+  },
+  {
+    "id": "CAT-BND-01",
+    "type": "boundary",
+    "title": "accepts maximum allowed search length of 100 characters",
+    "queryLength": 100,
+    "category": "All",
+    "expectedCount": 0,
+    "expectNoResults": true
+  },
+  {
+    "id": "CAT-BND-02",
+    "type": "boundary",
+    "title": "returns validation error when search exceeds 100 characters",
+    "queryLength": 101,
+    "category": "All",
+    "expectedError": "Search query must not exceed 100 characters."
+  }
+]

@@ -1,0 +1,140 @@
+name: CrossGrid E2E Regression Suite
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+    inputs:
+      execution_mode:
+        description: 'Run tests locally on GitHub runners or on Cloud Playwright Grid'
+        required: true
+        default: 'local'
+        type: choice
+        options:
+          - local
+          - cloud
+
+jobs:
+  typecheck:
+    name: TypeScript Type Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+
+  e2e-cross-browser:
+    name: E2E (${{ matrix.browser }})
+    needs: typecheck
+    if: ${{ github.event.inputs.execution_mode != 'cloud' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browser (${{ matrix.browser }})
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+
+      - name: Run parallel tests
+        run: npx playwright test --project=${{ matrix.browser }} --grep-invert @serial
+        env:
+          CI: 'true'
+
+      - name: Run serial checkout flow
+        run: npx playwright test tests/checkout.serial.spec.ts --project=${{ matrix.browser }} --workers=1
+        env:
+          CI: 'true'
+
+      - name: Upload Playwright HTML Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-html-report-${{ matrix.browser }}
+          path: playwright-report/
+          retention-days: 14
+
+      - name: Upload Allure Raw Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results-${{ matrix.browser }}
+          path: allure-results/
+          retention-days: 14
+
+  allure-report:
+    name: Publish Combined Allure Report
+    needs: e2e-cross-browser
+    if: always() && github.event.inputs.execution_mode != 'cloud'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all Allure result artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: allure-results-*
+          path: allure-results
+          merge-multiple: true
+
+      - name: Generate Allure Report
+        uses: simple-elf/allure-report-action@v1.10
+        with:
+          allure_results: allure-results
+          allure_report: allure-report
+          keep_reports: 10
+
+      - name: Upload Combined Allure HTML Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-html-report-combined
+          path: allure-report/
+          retention-days: 14
+
+  e2e-cloud-grid:
+    name: Cloud Playwright Grid Suite
+    needs: typecheck
+    if: ${{ github.event.inputs.execution_mode == 'cloud' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Execute suite on Cloud Playwright Grid
+        run: npm run test:cloud
+        env:
+          CI: 'true'
+          BASE_URL: ${{ secrets.STAGING_BASE_URL }}
+          CLOUD_PROVIDER: ${{ vars.CLOUD_PROVIDER || 'lambdatest' }}
+          LT_USERNAME: ${{ secrets.LT_USERNAME }}
+          LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
+          BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
+          BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+          BUILD_NAME: crossgrid-e2e-${{ github.run_number }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cloud-playwright-reports
+          path: |
+            playwright-report/
+            allure-results/
+          retention-days: 14
