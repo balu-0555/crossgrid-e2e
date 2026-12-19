@@ -12,6 +12,7 @@
     "test:parallel": "playwright test --grep-invert @serial",
     "test:smoke": "playwright test --grep @smoke",
     "test:cloud": "playwright test --config=playwright.cloud.config.ts",
+    "test:saucedemo": "playwright test --config=playwright.saucedemo.config.ts",
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
     "report:html": "playwright show-report playwright-report",

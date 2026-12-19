@@ -11,5 +11,5 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["src/**/*.ts", "tests/**/*.ts", "playwright.config.ts", "playwright.cloud.config.ts"]
+  "include": ["src/**/*.ts", "tests/**/*.ts", "tests-live/**/*.ts", "playwright.config.ts", "playwright.cloud.config.ts", "playwright.saucedemo.config.ts"]
 }
