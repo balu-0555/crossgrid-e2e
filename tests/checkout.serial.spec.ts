@@ -1,5 +1,4 @@
-import type { Page } from '@playwright/test';
-import { test, expect } from '../src/fixtures/test.fixture';
+import { test, expect, type Page } from '@playwright/test';
 import { LoginPage } from '../src/pages/login.page';
 import { CatalogPage } from '../src/pages/catalog.page';
 import { CartPage } from '../src/pages/cart.page';
